@@ -126,6 +126,8 @@ ASTROHEALTH was built by **Team AutoFlow** for the 2026 NASA Space Apps Challeng
 
 **Demo video (56 seconds):** [ASTROHEALTH walkthrough](https://drive.google.com/file/d/1yMiHQ0oForQpbjQqSn-xRShh8mUohyBs/view?usp=sharing). A 56-second walkthrough of the working build: the workspace chooser, an astronaut dashboard with live vitals and the engine's assessment, and the medical officer console reviewing an open incident.
 
+**Live application:** [astrohealth-kappa.vercel.app](https://astrohealth-kappa.vercel.app). Sign in as `admin` with password `123456`, the repository's default demo password ([`docs/SECURITY.md`](docs/SECURITY.md)).
+
 ### Results on the frozen blind split
 
 `ASTRO_05-07` were generated after the design was frozen (new seeds, positions and magnitudes; one weak-event astronaut and one pure control) and then run once, with nothing tuned afterwards. Calibration used the first 48 hours; evaluation covered the remaining ~5 days.
