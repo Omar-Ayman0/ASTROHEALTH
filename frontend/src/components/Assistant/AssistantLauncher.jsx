@@ -88,14 +88,14 @@ const AssistantLauncher = ({ astronautId }) => {
                 {isAssistantOpen && (
                     <div style={{
                         width: 'min(450px, calc(100vw - 32px))',
-                        boxShadow: '0 0 20px rgba(16, 185, 129, 0.3)',
+                        boxShadow: '0 0 20px rgba(2, 132, 199, 0.35)',
                         borderRadius: '16px',
                         overflow: 'hidden',
-                        border: '1px solid #10b981'
+                        border: '1px solid #0284c7'
                     }}>
                         <div style={{
                             padding: '10px 14px',
-                            background: '#064e3b',
+                            background: 'linear-gradient(145deg, #0891b2 0%, #0284c7 100%)',
                             color: 'white',
                             fontWeight: '700',
                             display: 'flex',
@@ -133,6 +133,30 @@ const AssistantLauncher = ({ astronautId }) => {
                                     }}
                                 >
                                     Clear Chat
+                                </button>
+
+                                <button
+                                    type="button"
+                                    onClick={() => setIsAssistantOpen(false)}
+                                    aria-label="Close AI assistant"
+                                    title="Close"
+                                    style={{
+                                        width: '28px',
+                                        height: '28px',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        background: 'rgba(240, 249, 255, 0.16)',
+                                        color: '#f0f9ff',
+                                        border: '1px solid rgba(240, 249, 255, 0.45)',
+                                        borderRadius: '50%',
+                                        fontSize: '15px',
+                                        lineHeight: 1,
+                                        fontWeight: '700',
+                                        cursor: 'pointer'
+                                    }}
+                                >
+                                    &#10005;
                                 </button>
                             </div>
                         </div>
@@ -268,7 +292,7 @@ const AssistantLauncher = ({ astronautId }) => {
                                         disabled={assistantLoading}
                                         style={{
                                             padding: '10px 15px',
-                                            background: '#059669',
+                                            background: '#0284c7',
                                             color: '#ffffff',
                                             border: 'none',
                                             borderRadius: '8px',
