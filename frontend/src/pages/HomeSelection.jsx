@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import AssistantLauncher from '../components/Assistant/AssistantLauncher';
 import './HomeSelection.css';
 import { ENGINE_URL } from '../config';
 
@@ -90,8 +89,6 @@ export default function HomeSelection() {
             </section>
 
             {loading && <div className="selection-loading">Connecting to astronaut health systems...</div>}
-
-            <AssistantLauncher astronautId={crew[0]?.astronaut_id || 'ASTRO_01'} />
 
             <footer className="selection-footer">
                 ASTROHEALTH | SPACE CREW HEALTH MONITORING
