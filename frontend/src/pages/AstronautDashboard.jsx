@@ -183,7 +183,6 @@ const AstronautDashboard = () => {
         <DashboardLayout
             title={`${astronautId.replace('_', ' ')} | Astronaut Health Dashboard`}
             className={isCritical ? 'critical-alert' : isHighRisk ? 'high-risk-alert' : ''}
-            assistantAstronautId={astronautId}
             statusBadge={
                 <div className={`status-badge ${isCritical ? 'status-critical' : isHighRisk ? 'status-warning' : 'status-normal'}`}>
                     SYSTEM STATUS: {riskData.risk_label}
