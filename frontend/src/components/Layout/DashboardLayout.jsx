@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import DoctorProfileCard from '../Widgets/DoctorProfileCard';
+import AssistantLauncher from '../Assistant/AssistantLauncher';
 import avatar from '../../assets/doctor.jpeg';
 import '../../pages/AstronautDashboard.css';
 import './DashboardLayout.css';
@@ -50,7 +51,7 @@ const BrandMark = () => (
     </svg>
 );
 
-const DashboardLayout = ({ title, statusBadge, children, className = '', topNavActions }) => {
+const DashboardLayout = ({ title, statusBadge, children, className = '', topNavActions, assistantAstronautId }) => {
     const location = useLocation();
     const navigate = useNavigate();
     const { user, logout } = useAuth();
@@ -137,6 +138,8 @@ const DashboardLayout = ({ title, statusBadge, children, className = '', topNavA
             <main className={`main-content ${className}`}>
                 <div className="dashboard-grid">{children}</div>
             </main>
+
+            {assistantAstronautId && <AssistantLauncher astronautId={assistantAstronautId} />}
 
             <footer className="dash-footer">
                 <div className="dash-footer-inner">
