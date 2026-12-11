@@ -95,7 +95,7 @@ const TriageBlock = ({ triage }) => {
     );
 };
 
-const AlertsWidget = ({ incidents = [], onAction, style, highlightedId = null }) => {
+const AlertsWidget = ({ incidents = [], onAction, onInspect, style, highlightedId = null }) => {
     const escalated = incidents.filter((i) => ['ACTIVE'].includes(up(i.escalation?.status))).length;
     const pending = incidents.filter((i) => up(i.status) === 'PENDING_MEDICAL_REVIEW').length;
 
@@ -146,6 +146,32 @@ const AlertsWidget = ({ incidents = [], onAction, style, highlightedId = null })
                                     <span> · updated {formatTimestamp(incident.updated_at)}</span>
                                 )}
                             </div>
+
+                            {typeof onInspect === 'function' && (
+                                <div className="aw-case-actions">
+                                    <button
+                                        type="button"
+                                        className="aw-case-btn"
+                                        onClick={() => onInspect(incident, 'timeline')}
+                                    >
+                                        Inspect / Timeline
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className="aw-case-btn"
+                                        onClick={() => onInspect(incident, 'protocols')}
+                                    >
+                                        Protocol Actions
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className="aw-case-btn is-report"
+                                        onClick={() => onInspect(incident, 'report')}
+                                    >
+                                        Offline Report / Print
+                                    </button>
+                                </div>
+                            )}
 
                             {action && (
                                 <button
