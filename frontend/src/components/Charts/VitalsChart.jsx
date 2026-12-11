@@ -61,3 +61,4 @@ const VitalsChart = ({ data, label, color, min, max }) => {
 };
 
 export default VitalsChart;
+
